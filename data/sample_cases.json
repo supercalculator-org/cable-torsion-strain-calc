@@ -1,0 +1,610 @@
+{
+  "article_id": "TRD-02815",
+  "article_key": "iec-60794-gyta53-twist-strain-threshold-4-cases",
+  "content_type": "data_trend_report",
+  "domain": "LT",
+  "sub_category": "LT-03",
+  "report_url": "https://www.supercalculator.top/insights/iec-60794-gyta53-twist-strain-threshold-4-cases",
+  "calculators": [
+    {
+      "id": "LT-3910",
+      "slug": "e5-optical_fiber_passive-04-005--lt-3910",
+      "url": "https://www.supercalculator.top/calc/e5-optical_fiber_passive-04-005--lt-3910",
+      "standard_ref": "EXT5-IEC60794",
+      "title_en": "IEC 60794 Cable Torsion Strain Calculator — GYTA53 Stranded Double-Sheath Buried Cable",
+      "title_zh": "IEC 60794 光缆扭转应变计算器 · GYTA53 层绞式双护套直埋光缆",
+      "source_file": "src/e5-optical_fiber_passive-04-005--lt-3910.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "cable_od",
+            "type": "number",
+            "default_value": 14,
+            "min": 1,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 0.001,
+              "cm": 0.01,
+              "m": 1,
+              "in": 0.0254
+            }
+          },
+          {
+            "key": "gauge_length",
+            "type": "number",
+            "default_value": 2,
+            "min": 0.1,
+            "max": 20,
+            "step": 0.1,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "mm",
+              "cm",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "mm": 0.001,
+              "cm": 0.01,
+              "in": 0.0254
+            }
+          },
+          {
+            "key": "twist_angle",
+            "type": "number",
+            "default_value": 180,
+            "min": 0,
+            "max": 720,
+            "step": 1,
+            "default_unit": "deg",
+            "allowed_units": [
+              "deg",
+              "rad"
+            ],
+            "unit_factors_to_si": {
+              "deg": 0.017453292519943295,
+              "rad": 1
+            }
+          },
+          {
+            "key": "twist_cycles",
+            "type": "number",
+            "default_value": 10,
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "default_unit": "cycle",
+            "allowed_units": [
+              "cycle"
+            ],
+            "unit_factors_to_si": {
+              "cycle": 1
+            }
+          },
+          {
+            "key": "fiber_excess_length",
+            "type": "number",
+            "default_value": 0.4,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "default_unit": "%",
+            "allowed_units": [
+              "%",
+              "‰"
+            ],
+            "unit_factors_to_si": {
+              "%": 1,
+              "‰": 0.1
+            }
+          },
+          {
+            "key": "fiber_radius_ratio",
+            "type": "number",
+            "default_value": 0.42,
+            "min": 0.05,
+            "max": 0.5,
+            "step": 0.01,
+            "default_unit": "ratio",
+            "allowed_units": [
+              "ratio"
+            ],
+            "unit_factors_to_si": {
+              "ratio": 1
+            }
+          },
+          {
+            "key": "twist_mode",
+            "type": "select",
+            "default_value": "bidirectional",
+            "default_unit": "",
+            "allowed_units": [
+              ""
+            ],
+            "unit_factors_to_si": {
+              "": 1
+            },
+            "options": [
+              {
+                "value": "bidirectional",
+                "label_zh": "双向对称扭转（+θ/−θ 循环）",
+                "label_en": "Bidirectional symmetric torsion"
+              },
+              {
+                "value": "unidirectional",
+                "label_zh": "单向累进扭转（同向叠加）",
+                "label_en": "Unidirectional cumulative torsion"
+              }
+            ]
+          },
+          {
+            "key": "test_temperature",
+            "type": "number",
+            "default_value": 20,
+            "min": -60,
+            "max": 85,
+            "step": 1,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "fiber_strain_pct",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "core_shear_strain_pct",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "twist_gradient_deg_per_m",
+            "unit": "deg/m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "cumulative_twist_angle_deg",
+            "unit": "deg",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "fiber_slack_pct",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "safety_margin_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "cable_od": 14,
+            "gauge_length": 2,
+            "twist_angle": 180,
+            "twist_cycles": 10,
+            "fiber_excess_length": 0.4,
+            "fiber_radius_ratio": 0.42,
+            "twist_mode": "bidirectional",
+            "test_temperature": 20
+          },
+          "units": {
+            "cable_od": "mm",
+            "gauge_length": "m",
+            "twist_angle": "deg",
+            "twist_cycles": "cycle",
+            "fiber_excess_length": "%",
+            "fiber_radius_ratio": "ratio",
+            "test_temperature": "°C"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "cable_od": 14,
+            "gauge_length": 1,
+            "twist_angle": 180,
+            "twist_cycles": 20,
+            "fiber_excess_length": 0.4,
+            "fiber_radius_ratio": 0.45,
+            "twist_mode": "bidirectional",
+            "test_temperature": 20
+          },
+          "units": {
+            "cable_od": "mm",
+            "gauge_length": "m",
+            "twist_angle": "deg",
+            "twist_cycles": "cycle",
+            "fiber_excess_length": "%",
+            "fiber_radius_ratio": "ratio",
+            "test_temperature": "°C"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "cable_od": 16,
+            "gauge_length": 1,
+            "twist_angle": 360,
+            "twist_cycles": 30,
+            "fiber_excess_length": 0.2,
+            "fiber_radius_ratio": 0.45,
+            "twist_mode": "bidirectional",
+            "test_temperature": 20
+          },
+          "units": {
+            "cable_od": "mm",
+            "gauge_length": "m",
+            "twist_angle": "deg",
+            "twist_cycles": "cycle",
+            "fiber_excess_length": "%",
+            "fiber_radius_ratio": "ratio",
+            "test_temperature": "°C"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "cable_od": 0.5512,
+            "gauge_length": 78.7402,
+            "twist_angle": 180,
+            "twist_cycles": 10,
+            "fiber_excess_length": 0.4,
+            "fiber_radius_ratio": 0.42,
+            "twist_mode": "bidirectional",
+            "test_temperature": 20
+          },
+          "units": {
+            "cable_od": "in",
+            "gauge_length": "in",
+            "twist_angle": "deg",
+            "twist_cycles": "cycle",
+            "fiber_excess_length": "%",
+            "fiber_radius_ratio": "ratio",
+            "test_temperature": "°C"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "cable_od": 13.2,
+            "gauge_length": 1.5,
+            "twist_angle": 120,
+            "twist_cycles": 5,
+            "fiber_excess_length": 0.5,
+            "fiber_radius_ratio": 0.4,
+            "twist_mode": "unidirectional",
+            "test_temperature": 23
+          },
+          "units": {
+            "cable_od": "mm",
+            "gauge_length": "m",
+            "twist_angle": "deg",
+            "twist_cycles": "cycle",
+            "fiber_excess_length": "%",
+            "fiber_radius_ratio": "ratio",
+            "test_temperature": "°C"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "LT-1137",
+      "slug": "lt-03-013--lt-1137",
+      "url": "https://www.supercalculator.top/calc/lt-03-013--lt-1137",
+      "standard_ref": "AUTH-LT-GB50217",
+      "title_en": "BV 2.5mm² Copper Wire · Conduit Fill Ratio Check",
+      "title_zh": "BV 2.5mm² 铜芯线 · 穿管填充率校核",
+      "source_file": "src/lt-03-013--lt-1137.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "wire_od_mm",
+            "type": "number",
+            "default_value": 4,
+            "min": 0.5,
+            "max": 30,
+            "step": 0.1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "cm": 10,
+              "m": 1000,
+              "in": 25.4
+            },
+            "label_zh": "导线外径（含绝缘层）",
+            "label_en": "Wire Outer Diameter (incl. insulation)"
+          },
+          {
+            "key": "conduit_id_mm",
+            "type": "number",
+            "default_value": 15.8,
+            "min": 3,
+            "max": 200,
+            "step": 0.1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "cm": 10,
+              "m": 1000,
+              "in": 25.4
+            },
+            "label_zh": "导管内径",
+            "label_en": "Conduit Inner Diameter"
+          },
+          {
+            "key": "wire_count",
+            "type": "number",
+            "default_value": 3,
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "default_unit": "pcs",
+            "allowed_units": [
+              "pcs"
+            ],
+            "unit_factors_to_si": {
+              "pcs": 1
+            },
+            "label_zh": "同管穿入根数",
+            "label_en": "Wires per Conduit"
+          },
+          {
+            "key": "fill_limit_pct",
+            "type": "number",
+            "default_value": 40,
+            "min": 10,
+            "max": 100,
+            "step": 1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            },
+            "label_zh": "填充率允许上限",
+            "label_en": "Allowable Fill Ratio Limit"
+          }
+        ],
+        "outputs": [
+          {
+            "key": "fill_ratio_pct",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "total_wire_area_mm2",
+            "unit": "mm²",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "conduit_area_mm2",
+            "unit": "mm²",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "single_wire_area_mm2",
+            "unit": "mm²",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "remaining_area_mm2",
+            "unit": "mm²",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "max_wire_count",
+            "unit": "pcs",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "id_od_ratio",
+            "unit": "",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "fill_margin_pct",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况（PVC20 管穿 3 根 BV2.5）",
+          "name_zh_tw": "標準常規工況（PVC20 管穿 3 根 BV2.5）",
+          "name_en": "Standard Operating Condition（PVC20 管穿 3 根 BV2.5）",
+          "name_ja": "標準運転条件（PVC20 管穿 3 根 BV2.5）",
+          "name_fr": "Condition de service standard（PVC20 管穿 3 根 BV2.5）",
+          "name_es": "Condición operativa estándar（PVC20 管穿 3 根 BV2.5）",
+          "inputs": {
+            "wire_od_mm": 4,
+            "conduit_id_mm": 15.8,
+            "wire_count": 3,
+            "fill_limit_pct": 40
+          },
+          "units": {
+            "wire_od_mm": "mm",
+            "conduit_id_mm": "mm",
+            "wire_count": "pcs",
+            "fill_limit_pct": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况（PVC20 管穿满 6 根 BV2.5）",
+          "name_zh_tw": "高負荷臨界工況（PVC20 管穿满 6 根 BV2.5）",
+          "name_en": "High-Load Boundary Condition（PVC20 管穿满 6 根 BV2.5）",
+          "name_ja": "高負荷・境界条件（PVC20 管穿满 6 根 BV2.5）",
+          "name_fr": "Condition limite de charge élevée（PVC20 管穿满 6 根 BV2.5）",
+          "name_es": "Condición límite de alta carga（PVC20 管穿满 6 根 BV2.5）",
+          "inputs": {
+            "wire_od_mm": 4,
+            "conduit_id_mm": 15.8,
+            "wire_count": 6,
+            "fill_limit_pct": 40
+          },
+          "units": {
+            "wire_od_mm": "mm",
+            "conduit_id_mm": "mm",
+            "wire_count": "pcs",
+            "fill_limit_pct": "%"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况（PVC20 管强行穿 7 根 BV2.5）",
+          "name_zh_tw": "超限告警工況（PVC20 管强行穿 7 根 BV2.5）",
+          "name_en": "Over-Limit Critical Alert（PVC20 管强行穿 7 根 BV2.5）",
+          "name_ja": "許容超過・警告条件（PVC20 管强行穿 7 根 BV2.5）",
+          "name_fr": "Alerte critique de dépassement（PVC20 管强行穿 7 根 BV2.5）",
+          "name_es": "Alerta crítica por exceso（PVC20 管强行穿 7 根 BV2.5）",
+          "inputs": {
+            "wire_od_mm": 4,
+            "conduit_id_mm": 15.8,
+            "wire_count": 7,
+            "fill_limit_pct": 40
+          },
+          "units": {
+            "wire_od_mm": "mm",
+            "conduit_id_mm": "mm",
+            "wire_count": "pcs",
+            "fill_limit_pct": "%"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况（0.622 in 管穿 4 根 0.1575 in 导线）",
+          "name_zh_tw": "英制/混合單位換算工況（0.622 in 管穿 4 根 0.1575 in 导线）",
+          "name_en": "Imperial / Mixed Units Condition（0.622 in 管穿 4 根 0.1575 in 导线）",
+          "name_ja": "ヤードポンド・混合単位条件（0.622 in 管穿 4 根 0.1575 in 导线）",
+          "name_fr": "Condition unités impériales / mixtes（0.622 in 管穿 4 根 0.1575 in 导线）",
+          "name_es": "Condición unidades imperiales / mixtas（0.622 in 管穿 4 根 0.1575 in 导线）",
+          "inputs": {
+            "wire_od_mm": 0.1575,
+            "conduit_id_mm": 0.622,
+            "wire_count": 4,
+            "fill_limit_pct": 40
+          },
+          "units": {
+            "wire_od_mm": "in",
+            "conduit_id_mm": "in",
+            "wire_count": "pcs",
+            "fill_limit_pct": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）",
+          "name_zh_tw": "精密裕度校核工況（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）",
+          "name_en": "Precision Margin Verification（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）",
+          "name_ja": "精密マージン検証条件（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）",
+          "name_fr": "Vérification de marge de précision（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）",
+          "name_es": "Verificación de margen de precisión（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）",
+          "inputs": {
+            "wire_od_mm": 4,
+            "conduit_id_mm": 12.5,
+            "wire_count": 3,
+            "fill_limit_pct": 40
+          },
+          "units": {
+            "wire_od_mm": "mm",
+            "conduit_id_mm": "mm",
+            "wire_count": "pcs",
+            "fill_limit_pct": "%"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

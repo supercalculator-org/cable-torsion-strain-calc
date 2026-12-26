@@ -1,0 +1,311 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-02815",
+    "key": "iec-60794-gyta53-twist-strain-threshold-4-cases",
+    "kind": "trend",
+    "domain": "LT",
+    "sub_category": "LT-03",
+    "report_url": "https://www.supercalculator.top/insights/iec-60794-gyta53-twist-strain-threshold-4-cases"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_lt_3910_e5_optical_fiber_passive_04_005_lt_3910",
+      "name_source": "generated from id + slug",
+      "calculator_id": "LT-3910",
+      "slug": "e5-optical_fiber_passive-04-005--lt-3910",
+      "site_url": "https://www.supercalculator.top/calc/e5-optical_fiber_passive-04-005--lt-3910",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cable_od": {
+            "type": "number",
+            "description": "cable_od (mm)",
+            "default": 14
+          },
+          "cable_od_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "gauge_length": {
+            "type": "number",
+            "description": "gauge_length (m)",
+            "default": 2
+          },
+          "gauge_length_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "mm",
+              "cm",
+              "in"
+            ],
+            "default": "m"
+          },
+          "twist_angle": {
+            "type": "number",
+            "description": "twist_angle (deg)",
+            "default": 180
+          },
+          "twist_angle_unit": {
+            "type": "string",
+            "enum": [
+              "deg",
+              "rad"
+            ],
+            "default": "deg"
+          },
+          "twist_cycles": {
+            "type": "number",
+            "description": "twist_cycles (cycle)",
+            "default": 10
+          },
+          "twist_cycles_unit": {
+            "type": "string",
+            "enum": [
+              "cycle"
+            ],
+            "default": "cycle"
+          },
+          "fiber_excess_length": {
+            "type": "number",
+            "description": "fiber_excess_length (%)",
+            "default": 0.4
+          },
+          "fiber_excess_length_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "‰"
+            ],
+            "default": "%"
+          },
+          "fiber_radius_ratio": {
+            "type": "number",
+            "description": "fiber_radius_ratio (ratio)",
+            "default": 0.42
+          },
+          "fiber_radius_ratio_unit": {
+            "type": "string",
+            "enum": [
+              "ratio"
+            ],
+            "default": "ratio"
+          },
+          "twist_mode": {
+            "type": "string",
+            "description": "twist_mode (-)",
+            "enum": [
+              "bidirectional",
+              "unidirectional"
+            ],
+            "default": "bidirectional"
+          },
+          "twist_mode_unit": {
+            "type": "string",
+            "enum": [
+              ""
+            ],
+            "default": ""
+          },
+          "test_temperature": {
+            "type": "number",
+            "description": "test_temperature (°C)",
+            "default": 20
+          },
+          "test_temperature_unit": {
+            "type": "string",
+            "enum": [
+              "°C"
+            ],
+            "default": "°C"
+          }
+        },
+        "required": [
+          "cable_od",
+          "gauge_length",
+          "twist_angle",
+          "twist_cycles",
+          "fiber_excess_length",
+          "fiber_radius_ratio",
+          "twist_mode",
+          "test_temperature"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "fiber_strain_pct": {
+            "type": "number",
+            "description": "fiber_strain_pct (%)"
+          },
+          "core_shear_strain_pct": {
+            "type": "number",
+            "description": "core_shear_strain_pct (%)"
+          },
+          "twist_gradient_deg_per_m": {
+            "type": "number",
+            "description": "twist_gradient_deg_per_m (deg/m)"
+          },
+          "cumulative_twist_angle_deg": {
+            "type": "number",
+            "description": "cumulative_twist_angle_deg (deg)"
+          },
+          "fiber_slack_pct": {
+            "type": "number",
+            "description": "fiber_slack_pct (%)"
+          },
+          "safety_margin_pct": {
+            "type": "number",
+            "description": "safety_margin_pct (%)"
+          }
+        }
+      },
+      "source": "src/e5-optical_fiber_passive-04-005--lt-3910.js"
+    },
+    {
+      "name": "calc_lt_1137_lt_03_013_lt_1137",
+      "name_source": "generated from id + slug",
+      "calculator_id": "LT-1137",
+      "slug": "lt-03-013--lt-1137",
+      "site_url": "https://www.supercalculator.top/calc/lt-03-013--lt-1137",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "wire_od_mm": {
+            "type": "number",
+            "description": "wire_od_mm (mm)",
+            "default": 4
+          },
+          "wire_od_mm_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "conduit_id_mm": {
+            "type": "number",
+            "description": "conduit_id_mm (mm)",
+            "default": 15.8
+          },
+          "conduit_id_mm_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "wire_count": {
+            "type": "number",
+            "description": "wire_count (pcs)",
+            "default": 3
+          },
+          "wire_count_unit": {
+            "type": "string",
+            "enum": [
+              "pcs"
+            ],
+            "default": "pcs"
+          },
+          "fill_limit_pct": {
+            "type": "number",
+            "description": "fill_limit_pct (%)",
+            "default": 40
+          },
+          "fill_limit_pct_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          }
+        },
+        "required": [
+          "wire_od_mm",
+          "conduit_id_mm",
+          "wire_count",
+          "fill_limit_pct"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "fill_ratio_pct": {
+            "type": "number",
+            "description": "fill_ratio_pct (%)"
+          },
+          "total_wire_area_mm2": {
+            "type": "number",
+            "description": "total_wire_area_mm2 (mm²)"
+          },
+          "conduit_area_mm2": {
+            "type": "number",
+            "description": "conduit_area_mm2 (mm²)"
+          },
+          "single_wire_area_mm2": {
+            "type": "number",
+            "description": "single_wire_area_mm2 (mm²)"
+          },
+          "remaining_area_mm2": {
+            "type": "number",
+            "description": "remaining_area_mm2 (mm²)"
+          },
+          "max_wire_count": {
+            "type": "number",
+            "description": "max_wire_count (pcs)"
+          },
+          "id_od_ratio": {
+            "type": "number",
+            "description": "id_od_ratio (-)"
+          },
+          "fill_margin_pct": {
+            "type": "number",
+            "description": "fill_margin_pct (%)"
+          }
+        }
+      },
+      "source": "src/lt-03-013--lt-1137.js"
+    }
+  ]
+}

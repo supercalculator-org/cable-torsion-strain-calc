@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0% to 1.536694%: One IEC 60794 Cable Twist Calculator, Four Parameter Sets, One Steep Threshold Ladder — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Long-tail Lookup Tables</span><span class="chip dark">LT-03</span><span class="chip dark">trend</span>
+<h1>0% to 1.536694%: One IEC 60794 Cable Twist Calculator, Four Parameter Sets, One Steep Threshold Ladder</h1>
+<div class="sub">Cable OD climbs from 14.806 mm to 50.324 mm and fiber strain multiplies 13.6× — yet the second rung is still flagged safe.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (%)</h2><div class="card"><div class="bars">
+<div class="bar" style="height:4px"><span>0</span></div>
+<div class="bar" style="height:10px"><span>0.112633</span></div>
+<div class="bar" style="height:77px"><span>0.850491</span></div>
+<div class="bar hl" style="height:140px"><span>1.536694</span></div>
+</div><div class="xlab">
+<div>safe 安全区</div>
+<div>warning 临界区</div>
+<div>critical 超限区</div>
+<div>越界 BLOCK 边界</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/iec-60794-gyta53-twist-strain-threshold-4-cases" target="_blank" rel="noopener">https://www.supercalculator.top/insights/iec-60794-gyta53-twist-strain-threshold-4-cases</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/e5-optical_fiber_passive-04-005--lt-3910" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"e5-optical_fiber_passive-04-005--lt-3910":{"id":"LT-3910","title":"IEC 60794 Cable Torsion Strain Calculator — GYTA53 Stranded Double-Sheath Buried Cable","url":"https://www.supercalculator.top/calc/e5-optical_fiber_passive-04-005--lt-3910","inputs":[{"key":"cable_od","type":"number","def":14,"unit":"mm","units":["mm","cm","m","in"],"min":1,"max":60,"step":0.1,"options":null},{"key":"gauge_length","type":"number","def":2,"unit":"m","units":["m","mm","cm","in"],"min":0.1,"max":20,"step":0.1,"options":null},{"key":"twist_angle","type":"number","def":180,"unit":"deg","units":["deg","rad"],"min":0,"max":720,"step":1,"options":null},{"key":"twist_cycles","type":"number","def":10,"unit":"cycle","units":["cycle"],"min":0,"max":1000,"step":1,"options":null},{"key":"fiber_excess_length","type":"number","def":0.4,"unit":"%","units":["%","‰"],"min":0,"max":3,"step":0.05,"options":null},{"key":"fiber_radius_ratio","type":"number","def":0.42,"unit":"ratio","units":["ratio"],"min":0.05,"max":0.5,"step":0.01,"options":null},{"key":"twist_mode","type":"select","def":"bidirectional","unit":"","units":[""],"options":["bidirectional","unidirectional"]},{"key":"test_temperature","type":"number","def":20,"unit":"°C","units":["°C"],"min":-60,"max":85,"step":1,"options":null}],"outputs":[{"key":"fiber_strain_pct","unit":"%","primary":true},{"key":"core_shear_strain_pct","unit":"%","primary":false},{"key":"twist_gradient_deg_per_m","unit":"deg/m","primary":false},{"key":"cumulative_twist_angle_deg","unit":"deg","primary":false},{"key":"fiber_slack_pct","unit":"%","primary":false},{"key":"safety_margin_pct","unit":"%","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"cable_od":14,"gauge_length":2,"twist_angle":180,"twist_cycles":10,"fiber_excess_length":0.4,"fiber_radius_ratio":0.42,"twist_mode":"bidirectional","test_temperature":20},"units":{"cable_od":"mm","gauge_length":"m","twist_angle":"deg","twist_cycles":"cycle","fiber_excess_length":"%","fiber_radius_ratio":"ratio","test_temperature":"°C"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"cable_od":14,"gauge_length":1,"twist_angle":180,"twist_cycles":20,"fiber_excess_length":0.4,"fiber_radius_ratio":0.45,"twist_mode":"bidirectional","test_temperature":20},"units":{"cable_od":"mm","gauge_length":"m","twist_angle":"deg","twist_cycles":"cycle","fiber_excess_length":"%","fiber_radius_ratio":"ratio","test_temperature":"°C"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"cable_od":16,"gauge_length":1,"twist_angle":360,"twist_cycles":30,"fiber_excess_length":0.2,"fiber_radius_ratio":0.45,"twist_mode":"bidirectional","test_temperature":20},"units":{"cable_od":"mm","gauge_length":"m","twist_angle":"deg","twist_cycles":"cycle","fiber_excess_length":"%","fiber_radius_ratio":"ratio","test_temperature":"°C"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"cable_od":0.5512,"gauge_length":78.7402,"twist_angle":180,"twist_cycles":10,"fiber_excess_length":0.4,"fiber_radius_ratio":0.42,"twist_mode":"bidirectional","test_temperature":20},"units":{"cable_od":"in","gauge_length":"in","twist_angle":"deg","twist_cycles":"cycle","fiber_excess_length":"%","fiber_radius_ratio":"ratio","test_temperature":"°C"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"cable_od":13.2,"gauge_length":1.5,"twist_angle":120,"twist_cycles":5,"fiber_excess_length":0.5,"fiber_radius_ratio":0.4,"twist_mode":"unidirectional","test_temperature":23},"units":{"cable_od":"mm","gauge_length":"m","twist_angle":"deg","twist_cycles":"cycle","fiber_excess_length":"%","fiber_radius_ratio":"ratio","test_temperature":"°C"}}]},"lt-03-013--lt-1137":{"id":"LT-1137","title":"BV 2.5mm² Copper Wire · Conduit Fill Ratio Check","url":"https://www.supercalculator.top/calc/lt-03-013--lt-1137","inputs":[{"key":"wire_od_mm","type":"number","def":4,"unit":"mm","units":["mm","cm","m","in"],"min":0.5,"max":30,"step":0.1,"options":null},{"key":"conduit_id_mm","type":"number","def":15.8,"unit":"mm","units":["mm","cm","m","in"],"min":3,"max":200,"step":0.1,"options":null},{"key":"wire_count","type":"number","def":3,"unit":"pcs","units":["pcs"],"min":1,"max":40,"step":1,"options":null},{"key":"fill_limit_pct","type":"number","def":40,"unit":"%","units":["%"],"min":10,"max":100,"step":1,"options":null}],"outputs":[{"key":"fill_ratio_pct","unit":"%","primary":true},{"key":"total_wire_area_mm2","unit":"mm²","primary":false},{"key":"conduit_area_mm2","unit":"mm²","primary":false},{"key":"single_wire_area_mm2","unit":"mm²","primary":false},{"key":"remaining_area_mm2","unit":"mm²","primary":false},{"key":"max_wire_count","unit":"pcs","primary":false},{"key":"id_od_ratio","unit":"","primary":false},{"key":"fill_margin_pct","unit":"%","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition（PVC20 管穿 3 根 BV2.5）","inputs":{"wire_od_mm":4,"conduit_id_mm":15.8,"wire_count":3,"fill_limit_pct":40},"units":{"wire_od_mm":"mm","conduit_id_mm":"mm","wire_count":"pcs","fill_limit_pct":"%"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition（PVC20 管穿满 6 根 BV2.5）","inputs":{"wire_od_mm":4,"conduit_id_mm":15.8,"wire_count":6,"fill_limit_pct":40},"units":{"wire_od_mm":"mm","conduit_id_mm":"mm","wire_count":"pcs","fill_limit_pct":"%"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert（PVC20 管强行穿 7 根 BV2.5）","inputs":{"wire_od_mm":4,"conduit_id_mm":15.8,"wire_count":7,"fill_limit_pct":40},"units":{"wire_od_mm":"mm","conduit_id_mm":"mm","wire_count":"pcs","fill_limit_pct":"%"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition（0.622 in 管穿 4 根 0.1575 in 导线）","inputs":{"wire_od_mm":0.1575,"conduit_id_mm":0.622,"wire_count":4,"fill_limit_pct":40},"units":{"wire_od_mm":"in","conduit_id_mm":"in","wire_count":"pcs","fill_limit_pct":"%"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification（内径 12.5 mm 管穿 3 根 BV2.5 逼近预警带）","inputs":{"wire_od_mm":4,"conduit_id_mm":12.5,"wire_count":3,"fill_limit_pct":40},"units":{"wire_od_mm":"mm","conduit_id_mm":"mm","wire_count":"pcs","fill_limit_pct":"%"}}]}};
+const CALCS = {};
+CALCS["e5-optical_fiber_passive-04-005--lt-3910"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+
+  const num = function (v, d) {
+    if (typeof v === 'number') {
+      return isFinite(v) ? v : d;
+    }
+    const n = parseFloat(v);
+    return isFinite(n) ? n : d;
+  };
+
+  const str = function (v, d) {
+    return (typeof v === 'string' && v.length > 0) ? v : d;
+  };
+
+  const round = function (v, n) {
+    if (!isFinite(v)) return 0;
+    const p = Math.pow(10, n);
+    return Math.round(v * p) / p;
+  };
+
+  const FACTORS = {
+    cable_od: { mm: 0.001, cm: 0.01, m: 1, in: 0.0254 },
+    gauge_length: { m: 1, mm: 0.001, cm: 0.01, in: 0.0254 },
+    twist_angle: { deg: Math.PI / 180, rad: 1 },
+    fiber_excess_length: { '%': 1, '\u2030': 0.1 },
+    fiber_radius_ratio: { ratio: 1 },
+    twist_cycles: { cycle: 1 },
+    test_temperature: { '\u00b0C': 1 }
+  };
+
+  const DEFAULTS = {
+    cable_od: 'mm',
+    gauge_length: 'm',
+    twist_angle: 'deg',
+    fiber_excess_length: '%',
+    fiber_radius_ratio: 'ratio',
+    twist_cycles: 'cycle',
+    test_temperature: '\u00b0C'
+  };
+
+  const conv = function (key, value) {
+    const table = FACTORS[key] || {};
+    const unit = str(u[key], DEFAULTS[key]);
+    let factor = 1;
+    if (Object.prototype.hasOwnProperty.call(table, unit)) {
+      factor = table[unit];
+    } else if (Object.prototype.hasOwnProperty.call(table, DEFAULTS[key])) {
+      factor = table[DEFAULTS[key]];
+    }
+    return value * factor;
+  };
+
+  const od_m = Math.max(conv('cable_od', Math.abs(num(inp.cable_od, 14))), 1e-6);
+  const len_m = Math.max(conv('gauge_length', Math.abs(num(inp.gauge_length, 2))), 1e-6);
+  const theta_rad = Math.max(conv('twist_angle', Math.abs(num(inp.twist_angle, 180))), 0);
+  const theta_deg = theta_rad * 180 / Math.PI;
+  const cycles = Math.max(Math.round(Math.abs(num(inp.twist_cycles, 10))), 0);
+  const excess_pct = Math.min(Math.max(conv('fiber_excess_length', Math.abs(num(inp.fiber_excess_length, 0.4))), 0), 5);
+  const ratio = Math.min(Math.max(num(inp.fiber_radius_ratio, 0.42), 0.01), 0.5);
+  const mode = str(inp.twist_mode, 'bidirectional');
+  const temp_c = num(inp.test_temperature, 20);
+
+  const radius_m = ratio * od_m / 2;
+  const tau = theta_rad / len_m;
+  const gamma = radius_m * tau;
+  const core_pct = gamma * 100;
+  const fiber_pct = Math.max(0, core_pct - excess_pct);
+  const gradient = theta_deg / len_m;
+  const cyc_factor = (mode === 'unidirectional') ? 1 : 2;
+  const cumulative = cyc_factor * theta_deg * cycles;
+  const margin = (0.6 - fiber_pct) / 0.6 * 100;
+
+  let status = 'safe';
+  let idx = 0;
+  if (fiber_pct >= 0.6) {
+    status = 'critical';
+    idx = 2;
+  } else if (fiber_pct >= 0.2) {
+    status = 'warning';
+    idx = 1;
+  }
+
+  const steps = [
+    {
+      step_no: 1,
+      key: 'unit_normalization',
+      formula: 'OD[m], L[m], theta[rad] = normalize(input, unit)',
+      substituted: 'OD = ' + od_m.toFixed(6) + ' m; L = ' + len_m.toFixed(6) + ' m; theta = ' + theta_rad.toFixed(6) + ' rad; T = ' + temp_c.toFixed(1) + ' C',
+      value: round(theta_deg, 4),
+      unit: 'deg'
+    },
+    {
+      step_no: 2,
+      key: 'strand_radius',
+      formula: 'r_s = k * OD / 2',
+      substituted: 'r_s = ' + ratio.toFixed(3) + ' * ' + od_m.toFixed(6) + ' / 2 = ' + radius_m.toFixed(8) + ' m',
+      value: round(radius_m * 1000, 4),
+      unit: 'mm'
+    },
+    {
+      step_no: 3,
+      key: 'twist_gradient',
+      formula: 'tau = theta / L',
+      substituted: 'tau = ' + theta_rad.toFixed(6) + ' / ' + len_m.toFixed(6) + ' = ' + tau.toFixed(6) + ' rad/m',
+      value: round(tau, 6),
+      unit: 'rad/m'
+    },
+    {
+      step_no: 4,
+      key: 'core_shear_strain',
+      formula: 'epsilon_core = r_s * tau',
+      substituted: 'epsilon_core = ' + radius_m.toFixed(8) + ' * ' + tau.toFixed(6) + ' = ' + gamma.toFixed(8),
+      value: round(core_pct, 6),
+      unit: '%'
+    },
+    {
+      step_no: 5,
+      key: 'fiber_net_strain',
+      formula: 'epsilon_f = max(0, epsilon_core - epsilon_slack)',
+      substituted: 'epsilon_f = max(0, ' + core_pct.toFixed(6) + ' - ' + excess_pct.toFixed(4) + ') = ' + fiber_pct.toFixed(6) + ' %',
+      value: round(fiber_pct, 6),
+      unit: '%'
+    },
+    {
+      step_no: 6,
+      key: 'cumulative_and_margin',
+      formula: 'Sum_theta = c * theta * N ; M = (0.6 - epsilon_f) / 0.6 * 100',
+      substituted: 'Sum_theta = ' + cyc_factor + ' * ' + theta_deg.toFixed(4) + ' * ' + cycles + ' = ' + cumulative.toFixed(3) + ' deg; M = ' + margin.toFixed(3) + ' %',
+      value: round(cumulative, 3),
+      unit: 'deg'
+    }
+  ];
+
+  return {
+    outputs: {
+      fiber_strain_pct: round(fiber_pct, 6),
+      core_shear_strain_pct: round(core_pct, 6),
+      twist_gradient_deg_per_m: round(gradient, 4),
+      cumulative_twist_angle_deg: round(cumulative, 3),
+      fiber_slack_pct: round(excess_pct, 4),
+      safety_margin_pct: round(margin, 3)
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+
+return { calculate };
+})();
+
+CALCS["lt-03-013--lt-1137"] = (function () {
+function calculate(inputs, units) {
+  const IN = (inputs && typeof inputs === 'object') ? inputs : {};
+  const UN = (units && typeof units === 'object') ? units : {};
+  const LEN_FACTORS = { mm: 1.0, cm: 10.0, m: 1000.0, in: 25.4 };
+  const fmt = (x) => (Number.isFinite(x) ? x.toFixed(4) : '0.0000');
+  const toNum = (v, d) => {
+    const n = (typeof v === 'number') ? v : parseFloat(v);
+    return Number.isFinite(n) ? n : d;
+  };
+  const toMM = (key, fallback) => {
+    const raw = toNum(IN[key], fallback);
+    const uname = (typeof UN[key] === 'string' && Object.prototype.hasOwnProperty.call(LEN_FACTORS, UN[key])) ? UN[key] : 'mm';
+    return { raw: raw, factor: LEN_FACTORS[uname], unit: uname };
+  };
+
+  const od = toMM('wire_od_mm', 4.0);
+  const idm = toMM('conduit_id_mm', 15.8);
+  let wireOD = od.raw * od.factor;
+  let conduitID = idm.raw * idm.factor;
+
+  const rawN = toNum(IN.wire_count, 3);
+  let wireCount = Math.floor(rawN + 0.5);
+  if (!Number.isFinite(wireCount)) wireCount = 3;
+  if (wireCount < 1) wireCount = 1;
+  if (wireCount > 200) wireCount = 200;
+
+  let limitPct = toNum(IN.fill_limit_pct, 40);
+  if (!(limitPct >= 10 && limitPct <= 100)) limitPct = 40;
+
+  if (!(wireOD > 0)) wireOD = 0.001;
+  if (!(conduitID > 0)) conduitID = 0.000001;
+
+  const aWire = Math.PI * wireOD * wireOD / 4;
+  const aConduit = Math.PI * conduitID * conduitID / 4;
+  const aTotal = aWire * wireCount;
+  const fillRatio = aTotal / aConduit * 100;
+  const idOd = conduitID / wireOD;
+  let maxCount = Math.floor((limitPct / 100) * aConduit / aWire);
+  if (!Number.isFinite(maxCount) || maxCount < 0) maxCount = 0;
+  const remaining = aConduit * (limitPct / 100) - aTotal;
+  const margin = limitPct - fillRatio;
+
+  let status = 'safe';
+  let idx = 0;
+  if (fillRatio > limitPct || idOd < 1.3) {
+    status = 'critical'; idx = 2;
+  } else if (fillRatio > 0.8 * limitPct || idOd < 1.5) {
+    status = 'warning'; idx = 1;
+  }
+
+  const steps = [];
+  steps.push({ step_no: 1, key: 'wire_od_mm', formula: 'd = d_raw × k_len', substituted: fmt(od.raw) + ' × ' + fmt(od.factor) + ' = ' + fmt(wireOD) + ' mm', value: wireOD, unit: 'mm' });
+  steps.push({ step_no: 2, key: 'conduit_id_mm', formula: 'D = D_raw × k_len', substituted: fmt(idm.raw) + ' × ' + fmt(idm.factor) + ' = ' + fmt(conduitID) + ' mm', value: conduitID, unit: 'mm' });
+  steps.push({ step_no: 3, key: 'wire_count', formula: 'n = round(n_raw)', substituted: 'round(' + fmt(rawN) + ') = ' + String(wireCount), value: wireCount, unit: 'pcs' });
+  steps.push({ step_no: 4, key: 'single_wire_area_mm2', formula: 'a = π·d²/4', substituted: 'π × ' + fmt(wireOD) + '² / 4 = ' + fmt(aWire) + ' mm²', value: aWire, unit: 'mm²' });
+  steps.push({ step_no: 5, key: 'conduit_area_mm2', formula: 'A = π·D²/4', substituted: 'π × ' + fmt(conduitID) + '² / 4 = ' + fmt(aConduit) + ' mm²', value: aConduit, unit: 'mm²' });
+  steps.push({ step_no: 6, key: 'total_wire_area_mm2', formula: 'Σa = n·a', substituted: String(wireCount) + ' × ' + fmt(aWire) + ' = ' + fmt(aTotal) + ' mm²', value: aTotal, unit: 'mm²' });
+  steps.push({ step_no: 7, key: 'fill_ratio_pct', formula: 'κ = Σa / A × 100%', substituted: fmt(aTotal) + ' / ' + fmt(aConduit) + ' × 100 = ' + fmt(fillRatio) + ' %', value: fillRatio, unit: '%' });
+  steps.push({ step_no: 8, key: 'id_od_ratio', formula: 'R = D / d', substituted: fmt(conduitID) + ' / ' + fmt(wireOD) + ' = ' + fmt(idOd), value: idOd, unit: '' });
+  steps.push({ step_no: 9, key: 'max_wire_count', formula: 'n_max = floor(κ_lim/100 × A / a)', substituted: 'floor(' + fmt(limitPct / 100) + ' × ' + fmt(aConduit) + ' / ' + fmt(aWire) + ') = ' + String(maxCount), value: maxCount, unit: 'pcs' });
+  steps.push({ step_no: 10, key: 'status', formula: 'κ ≤ κ_lim ∧ R ≥ 1.5 → safe', substituted: 'κ=' + fmt(fillRatio) + '%, κ_lim=' + fmt(limitPct) + '%, R=' + fmt(idOd), value: idx, unit: '' });
+
+  return {
+    outputs: {
+      fill_ratio_pct: fillRatio,
+      total_wire_area_mm2: aTotal,
+      conduit_area_mm2: aConduit,
+      single_wire_area_mm2: aWire,
+      remaining_area_mm2: remaining,
+      max_wire_count: maxCount,
+      id_od_ratio: idOd,
+      fill_margin_pct: margin
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>
